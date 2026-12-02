@@ -57,7 +57,7 @@ If one `McpServer` were shared at module level, concurrent requests would share 
 **Deploy**
 - Deployed with `npm run deploy` to the URL at the top.
 
-## Still to do
+## Checklist (all done ✅)
 
 - [x] Verify the live URL with a real `tools/call` (Claude called `greet` and `get_time`; `Mars/Base` returned the clean `isError` reply)
 - [x] Connect in claude.ai or Claude Desktop and call `greet`
