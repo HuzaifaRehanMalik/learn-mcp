@@ -69,10 +69,10 @@ Tests (8) go through MCP like a client: create a note, find it in `resources/lis
 
 ## Practice questions
 
-Practice: (write your answers here before opening the answers)
+Practice: 1 D, 2 A, 3 B, 4 C, 5 D, 6 A, 7 B, 8 C, 9 D, 10 B
 
 ## Reflection
 
-- What I learned: TODO in your own words
-- What was hard and how I got past it: TODO
-- What I will learn next on my own: TODO
+- What I learned: tools, resources and prompts are different because of who picks them. The model picks tools, the app or the user picks resources, and the user picks prompts.
+- What was hard and how I got past it: my first deploy failed because I had not replaced the KV id placeholder in wrangler.jsonc. The error message showed what was wrong, so I created the KV namespace, pasted its id and deployed again.
+- What I will learn next on my own: Durable Objects, so the list-changed notification can reach clients on every isolate (step 11), and skills served over MCP (step 10).
