@@ -1,0 +1,42 @@
+{
+  "name": "step-05-relational-databases",
+  "version": "1.0.0",
+  "description": "Step 05: the Step 04 server backed by a normalized sales database on Neon Postgres (auth stays in D1).",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "db:migrate": "node --env-file-if-exists=.dev.vars db/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.dev.vars db/seed.mjs",
+    "auth:migrate:local": "wrangler d1 migrations apply learn-mcp-step-05-auth --local",
+    "auth:migrate:remote": "wrangler d1 migrations apply learn-mcp-step-05-auth --remote"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@better-auth/oauth-provider": "1.7.30",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.34.1",
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.2": true
+  }
+}

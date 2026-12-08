@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npm run dev` and the db:* scripts. Never commit .dev.vars.
+# Generate a secret: node -e "console.log(crypto.randomBytes(32).toString('base64'))"
+BETTER_AUTH_SECRET=replace-with-32-random-bytes
+BETTER_AUTH_URL=http://localhost:8787
+# Neon console > your project > branch step-05-dev > Connect > copy the connection string
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require

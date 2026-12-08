@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-05",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06", // the newest date the installed workerd supports
+	// node:crypto for Better Auth's scrypt, and node:net/tls-style sockets for pg (it connects to Neon over TCP).
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// Where this Worker lives. Better Auth builds every OAuth URL from it (issuer, /mcp audience, discovery).
+		"BETTER_AUTH_URL": "https://learn-mcp-step-05.huzaifarehan-dev.workers.dev"
+	},
+	// DATABASE_URL (the Neon step-05 branch) is a secret: `npx wrangler secret put DATABASE_URL`, and .dev.vars locally.
+	"d1_databases": [
+		{
+			// Better Auth's database: users, sessions, companies, members, OAuth clients and tokens. Sign-in stays in D1.
+			"binding": "DB",
+			"database_name": "learn-mcp-step-05-auth",
+			"database_id": "REPLACE_WITH_STEP_05_D1_ID",
+			"migrations_dir": "migrations"
+		}
+	]
+}
