@@ -1,0 +1,27 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06",
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// Where this Worker lives. Better Auth builds every OAuth URL from it (issuer, /mcp audience, discovery).
+		"BETTER_AUTH_URL": "https://learn-mcp-step-04.huzaifarehan-dev.workers.dev"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			// Step 04 gets its own notes store: keys now look like org:<orgId>:user:<userId>:note:<noteId>
+			"id": "16229646c84745969f698c50559ccaf2"
+		}
+	],
+	"d1_databases": [
+		{
+			// Better Auth's database: users, sessions, companies, members, OAuth clients and tokens
+			"binding": "DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "e89e6aba-656c-4674-8d82-7342ee221792",
+			"migrations_dir": "migrations"
+		}
+	]
+}
