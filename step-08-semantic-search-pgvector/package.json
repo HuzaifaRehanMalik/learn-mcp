@@ -1,0 +1,45 @@
+{
+  "name": "step-08-semantic-search-pgvector",
+  "version": "1.0.0",
+  "description": "Step 08: the Step 07 multi-tenant sales server with search by meaning: pgvector on Neon, bge-m3 embeddings on Workers AI, cited answers that abstain, and a retrieval question set in CI.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "db:migrate": "node --env-file-if-exists=.dev.vars db/migrate.mjs",
+    "db:migrate:all": "node --env-file-if-exists=.dev.vars db/migrate-all.mjs",
+    "embed": "node --env-file-if-exists=.dev.vars scripts/embed.mjs",
+    "eval:retrieval": "node --env-file-if-exists=.dev.vars scripts/eval-retrieval.mjs",
+    "db:seed": "node --env-file-if-exists=.dev.vars db/seed.mjs",
+    "auth:migrate:local": "wrangler d1 migrations apply learn-mcp-step-08-auth --local",
+    "auth:migrate:remote": "wrangler d1 migrations apply learn-mcp-step-08-auth --remote"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@better-auth/oauth-provider": "1.7.30",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.34.1",
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.2": true
+  }
+}

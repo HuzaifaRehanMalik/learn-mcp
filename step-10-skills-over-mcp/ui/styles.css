@@ -1,0 +1,34 @@
+/* Host variables first (MCP Apps style variables), with plain fallbacks for hosts that send none. */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: var(--font-text-sm-size, 14px);
+  color: var(--color-text-primary, CanvasText);
+  background: transparent;
+}
+.card { padding: 12px; }
+h1 { font-size: var(--font-heading-xs-size, 15px); font-weight: var(--font-weight-semibold, 600); margin: 0 0 8px; }
+.muted { color: var(--color-text-secondary, GrayText); margin: 4px 0; }
+.error { color: var(--color-text-danger, #c62828); background: var(--color-background-danger, transparent); padding: 6px 8px; border-radius: var(--border-radius-sm, 4px); }
+.success { color: var(--color-text-success, #2e7d32); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-tertiary, rgba(128,128,128,.25)); }
+th { font-weight: var(--font-weight-medium, 500); color: var(--color-text-secondary, GrayText); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+button {
+  font: inherit; cursor: pointer; padding: 6px 12px;
+  border-radius: var(--border-radius-md, 6px);
+  border: 1px solid var(--color-border-secondary, rgba(128,128,128,.4));
+  background: var(--color-background-secondary, ButtonFace); color: inherit;
+}
+button.primary { background: var(--color-background-inverse, #222); color: var(--color-text-inverse, #fff); border-color: transparent; }
+button[aria-pressed="true"] { border-color: var(--color-border-primary, currentColor); font-weight: var(--font-weight-semibold, 600); }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--color-ring-primary, Highlight); outline-offset: 1px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+select, input { font: inherit; padding: 5px 8px; border-radius: var(--border-radius-sm, 4px); border: 1px solid var(--color-border-secondary, rgba(128,128,128,.4)); background: var(--color-background-primary, Field); color: inherit; }
+label { display: flex; flex-direction: column; gap: 4px; }
+.bar { fill: var(--color-text-info, #1e6fd9); }
+.axis { fill: var(--color-text-secondary, GrayText); font-size: 11px; }

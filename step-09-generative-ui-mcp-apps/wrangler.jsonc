@@ -1,0 +1,48 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-09",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06", // the newest date the installed workerd supports (today is later)
+	// node:crypto for Better Auth's scrypt, and TCP sockets for pg (it talks to Hyperdrive over the Postgres protocol).
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// Where this Worker lives. Better Auth builds every OAuth URL from it (issuer, /mcp audience, discovery).
+		"BETTER_AUTH_URL": "https://learn-mcp-step-09.huzaifarehan-dev.workers.dev",
+		// The server sends no email, so no address is ever verified. "true" lets an invitee whose signed-in email
+		// MATCHES the invitation accept it anyway (demo only; see TENANCY.md "Limits").
+		"ALLOW_UNVERIFIED_INVITES": "true"
+	},
+	"d1_databases": [
+		{
+			// Better Auth's database: users, sessions, companies, members, OAuth clients and tokens. Sign-in stays in D1.
+			"binding": "DB",
+			"database_name": "learn-mcp-step-09-auth",
+			"database_id": "20c46636-bffd-4a86-898a-fbdb75cc9fa4",
+			"migrations_dir": "migrations"
+		}
+	],
+	"hyperdrive": [
+		{
+			// The Worker reaches Neon only through Hyperdrive, as the least-privilege sales_connector role.
+			// It holds no connection string itself. Created with query caching OFF (see NOTES.md).
+			// Locally, `npm run dev` uses $env:CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+			"binding": "HYPERDRIVE",
+			"id": "950aae016f3a4248aed6541682d0fec5"
+		},
+		{
+			// Step 7, dedicated tier: the "enterprise" company's OWN database (database `enterprise` on branch step-08, shared with step 8).
+			// The tenants table in D1 names this binding for that company; the tenant router (src/db.ts) picks it.
+			"binding": "HYPERDRIVE_ENTERPRISE",
+			"id": "9087e66291014e7ba67e5caecd4337ad"
+		}
+	],
+	// Step 8: Workers AI, for bge-m3 embeddings (search by meaning). Billed per input token; see NOTES.md.
+	"ai": { "binding": "AI" },
+	"kv_namespaces": [
+		{
+			// Per-company cache: every key starts with org:<orgId>: (tenantKey in src/tenant.ts).
+			"binding": "CACHE",
+			"id": "e433191b250d41b2b4af1fb0a9d9639f"
+		}
+	]
+}

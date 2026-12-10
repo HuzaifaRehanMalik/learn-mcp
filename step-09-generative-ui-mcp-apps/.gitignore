@@ -1,0 +1,2 @@
+# Built from ui/ by npm run build:widgets (runs before test, typecheck and deploy).
+src/widgets.generated.ts

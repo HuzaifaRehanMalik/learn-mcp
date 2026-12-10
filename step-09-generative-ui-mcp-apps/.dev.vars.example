@@ -1,0 +1,12 @@
+# Copy to .dev.vars for `npm run dev` and the db:* scripts. Never commit .dev.vars.
+# Generate a secret: node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-32-random-bytes
+BETTER_AUTH_URL=http://localhost:8787
+# OWNER role (neondb_owner) connection strings. Only the db:* scripts use them, never the Worker.
+# Neon console > project learn-mcp > branch step-08 (step 9 shares it: no schema change) > Connect > pick the database > copy (direct, not pooled)
+# The shared database (most companies):
+DATABASE_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=require
+# The dedicated database for the enterprise-tier company (same branch, database "enterprise"):
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:PASSWORD@HOST/enterprise?sslmode=require
+# The password `npm run db:migrate:all` gives the sales_connector role. Generate one with the command above.
+CONNECTOR_PASSWORD=replace-with-another-random-value

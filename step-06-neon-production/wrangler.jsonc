@@ -1,0 +1,30 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06", // the newest date the installed workerd supports
+	// node:crypto for Better Auth's scrypt, and TCP sockets for pg (it talks to Hyperdrive over the Postgres protocol).
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		// Where this Worker lives. Better Auth builds every OAuth URL from it (issuer, /mcp audience, discovery).
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.huzaifarehan-dev.workers.dev"
+	},
+	"d1_databases": [
+		{
+			// Better Auth's database: users, sessions, companies, members, OAuth clients and tokens. Sign-in stays in D1.
+			"binding": "DB",
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "cde61de6-7a65-4146-9a3c-9b90319f5e5b",
+			"migrations_dir": "migrations"
+		}
+	],
+	"hyperdrive": [
+		{
+			// The Worker reaches Neon only through Hyperdrive, as the least-privilege sales_connector role.
+			// It holds no connection string itself. Created with query caching OFF (see NOTES.md).
+			// Locally, `npm run dev` uses $env:CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+			"binding": "HYPERDRIVE",
+			"id": "fe24542c9a634f02ae17aa38af499295"
+		}
+	]
+}

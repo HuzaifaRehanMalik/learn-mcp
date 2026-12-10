@@ -1,0 +1,7 @@
+// Used only by scripts/embedder.mjs: a config with nothing but the Workers AI binding, so the embed and
+// eval scripts reach the real bge-m3 model through Wrangler's login (no API token to create or store).
+{
+	"name": "learn-mcp-step-09-embed",
+	"compatibility_date": "2026-12-06",
+	"ai": { "binding": "AI" }
+}
