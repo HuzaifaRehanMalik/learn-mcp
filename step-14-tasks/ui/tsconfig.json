@@ -1,0 +1,8 @@
+{
+  // The widgets run in the browser (an iframe in Claude or ChatGPT), so they get DOM types, not Workers types.
+  "compilerOptions": {
+    "target": "es2022", "module": "es2022", "moduleResolution": "bundler", "jsx": "react-jsx",
+    "lib": ["es2022", "dom", "dom.iterable"], "types": [], "strict": true, "noEmit": true, "skipLibCheck": true
+  },
+  "include": ["*.tsx", "*.d.ts"]
+}
