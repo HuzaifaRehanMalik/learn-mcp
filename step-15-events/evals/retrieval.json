@@ -1,0 +1,109 @@
+{
+  "about": "Retrieval question set (step 8). Six questions per company: five the policies answer and one they don't. expect is {document, line} (found if it is in the top 3 at or above the threshold) or \"abstain\" (nothing may reach the threshold). baseline is the score each embedder must keep; CI fails if either number drops.",
+  "baseline": {
+    "test": {
+      "found_in_top3": 9,
+      "answerable": 10,
+      "abstained_correctly": 2,
+      "off_topic": 2
+    },
+    "bge-m3": {
+      "found_in_top3": 10,
+      "answerable": 10,
+      "abstained_correctly": 2,
+      "off_topic": 2
+    }
+  },
+  "questions": [
+    {
+      "set": "a",
+      "q": "How much discount can I give a customer without asking anyone?",
+      "expect": {
+        "document": "discounts",
+        "line": 3
+      }
+    },
+    {
+      "set": "a",
+      "q": "Can a customer send back an unopened stapler two weeks after delivery and get a refund?",
+      "expect": {
+        "document": "returns",
+        "line": 3
+      }
+    },
+    {
+      "set": "a",
+      "q": "How long do approved customers have to pay an invoice?",
+      "expect": {
+        "document": "credit-terms",
+        "line": 4
+      }
+    },
+    {
+      "set": "a",
+      "q": "Do charities get any discount?",
+      "expect": {
+        "document": "discounts",
+        "line": 6
+      }
+    },
+    {
+      "set": "a",
+      "q": "What happens when a customer's invoice is still unpaid after 45 days?",
+      "expect": {
+        "document": "credit-terms",
+        "line": 6
+      }
+    },
+    {
+      "set": "a",
+      "q": "What is the wifi password for the warehouse?",
+      "expect": "abstain"
+    },
+    {
+      "set": "b",
+      "q": "How much discount can a salesperson give without approval?",
+      "expect": {
+        "document": "discounts",
+        "line": 3
+      }
+    },
+    {
+      "set": "b",
+      "q": "If a customer returns something, do they get their money back?",
+      "expect": {
+        "document": "returns",
+        "line": 6
+      }
+    },
+    {
+      "set": "b",
+      "q": "How many days do approved customers get to pay invoices?",
+      "expect": {
+        "document": "credit-terms",
+        "line": 4
+      }
+    },
+    {
+      "set": "b",
+      "q": "Do government departments get a discount?",
+      "expect": {
+        "document": "discounts",
+        "line": 6
+      }
+    },
+    {
+      "set": "b",
+      "q": "Can we take back custom printed products?",
+      "expect": {
+        "document": "returns",
+        "line": 7
+      }
+    },
+    {
+      "set": "b",
+      "q": "Who won the cricket match yesterday?",
+      "expect": "abstain"
+    }
+  ]
+}
