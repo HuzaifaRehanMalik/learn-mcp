@@ -1,0 +1,56 @@
+{
+  "name": "step-11-durable-objects",
+  "version": "1.0.0",
+  "description": "Step 11: the step 10 sales server plus a UserState Durable Object per user: a draft order built over several calls and a per-user rate limit on write tools.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "npm run build:widgets && wrangler types && tsc && tsc -p ui",
+    "test": "vitest run",
+    "db:migrate": "node --env-file-if-exists=.dev.vars db/migrate.mjs",
+    "db:migrate:all": "node --env-file-if-exists=.dev.vars db/migrate-all.mjs",
+    "embed": "node --env-file-if-exists=.dev.vars scripts/embed.mjs",
+    "eval:retrieval": "node --env-file-if-exists=.dev.vars scripts/eval-retrieval.mjs",
+    "db:seed": "node --env-file-if-exists=.dev.vars db/seed.mjs",
+    "auth:migrate:local": "wrangler d1 migrations apply learn-mcp-steps-11-15-auth --local",
+    "auth:migrate:remote": "wrangler d1 migrations apply learn-mcp-steps-11-15-auth --remote",
+    "build:widgets": "node scripts/build-widgets.mjs",
+    "pretest": "npm run build:widgets",
+    "predeploy": "npm run build:widgets"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@better-auth/oauth-provider": "1.7.30",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.34.1",
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.2": true
+  }
+}
